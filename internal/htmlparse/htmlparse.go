@@ -38,7 +38,10 @@ var reAttr = regexp.MustCompile(`([a-zA-Z_:][-a-zA-Z0-9_:.]*)(?:\s*=\s*"([^"]*)"
 
 // Parse 从 reader 读取 HTML 并提取标签序列。
 func Parse(r io.Reader) (*Document, error) {
-	data, _ := io.ReadAll(r)
+	data, err := io.ReadAll(r)
+	if err != nil {
+		return nil, err
+	}
 	return ParseString(string(data)), nil
 }
 
